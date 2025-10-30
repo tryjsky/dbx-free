@@ -1,0 +1,13 @@
+{
+  "name": "databricks-chart-app",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "@databricks/sql": "^1.12.0",
+    "express": "^5.1.0"
+  }
+}
