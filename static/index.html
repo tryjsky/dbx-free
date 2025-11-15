@@ -20,17 +20,17 @@
 
     <script>
       async function renderChart() {
-        const response = await fetch('/data');
+        const response = await fetch("/data");
         const data = await response.json();
 
-        const ctx = document.getElementById('salesChart').getContext('2d');
+        const ctx = document.getElementById("salesChart").getContext("2d");
         new Chart(ctx, {
-          type: 'line',
+          type: "line",
           data: {
             labels: data.map((d) => d.date),
             datasets: [
               {
-                label: 'Daily Sales',
+                label: "Daily Sales",
                 data: data.map((d) => d.sales),
                 borderWidth: 2,
                 fill: false,
