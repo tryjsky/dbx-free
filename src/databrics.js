@@ -1,16 +1,16 @@
 import { DBSQLClient } from '@databricks/sql';
 
-const serverHostname = process.env.DATABRICKS_SERVER_HOSTNAME;
-const httpPath = process.env.DATABRICKS_HTTP_PATH;
+const serverHostname = process.env.DATABRICKS_HOST;
 const clientId = process.env.DATABRICKS_CLIENT_ID;
 const clientSecret = process.env.DATABRICKS_CLIENT_SECRET;
+const warehouseId = process.env.WAREHOUSE_ID;
 
-if (!clientId || !clientSecret || !serverHostname || !httpPath) {
+if (!clientId || !clientSecret || !serverHostname || !warehouseId) {
   throw new Error(
     'Cannot find Server Hostname, HTTP Path, ' +
       'OAuth Client ID or Secret in the environment variables. ' +
-      'Check the environment variables DATABRICKS_SERVER_HOSTNAME, ' +
-      'DATABRICKS_HTTP_PATH, DATABRICKS_TOKEN, ' +
+      'Check the environment variables DATABRICKS_HOST, ' +
+      'WAREHOUSE_ID, ' +
       'DATABRICKS_CLIENT_ID and DATABRICKS_CLIENT_SECRET.',
   );
 }
@@ -19,7 +19,7 @@ const client = new DBSQLClient();
 const connectOptions = {
   authType: 'databricks-oauth',
   host: serverHostname,
-  path: httpPath,
+  path: '/sql/1.0/warehouses/' + warehouseId,
   oauthClientId: clientId,
   oauthClientSecret: clientSecret,
 };
