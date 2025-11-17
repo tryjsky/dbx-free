@@ -2,22 +2,26 @@ import { DBSQLClient } from '@databricks/sql';
 
 const serverHostname = process.env.DATABRICKS_SERVER_HOSTNAME;
 const httpPath = process.env.DATABRICKS_HTTP_PATH;
-const token = process.env.DATABRICKS_TOKEN;
+const clientId = process.env.DATABRICKS_CLIENT_ID;
+const clientSecret = process.env.DATABRICKS_CLIENT_SECRET;
 
-if (!token || !serverHostname || !httpPath) {
+if (!clientId || !clientSecret || !serverHostname || !httpPath) {
   throw new Error(
-    'Cannot find Server Hostname, HTTP Path, or ' +
-      'personal access token. ' +
+    'Cannot find Server Hostname, HTTP Path, ' +
+      'OAuth Client ID or Secret in the environment variables. ' +
       'Check the environment variables DATABRICKS_SERVER_HOSTNAME, ' +
-      'DATABRICKS_HTTP_PATH, and DATABRICKS_TOKEN.',
+      'DATABRICKS_HTTP_PATH, DATABRICKS_TOKEN, ' +
+      'DATABRICKS_CLIENT_ID and DATABRICKS_CLIENT_SECRET.',
   );
 }
 
 const client = new DBSQLClient();
 const connectOptions = {
-  token: token,
+  authType: 'databricks-oauth',
   host: serverHostname,
   path: httpPath,
+  oauthClientId: clientId,
+  oauthClientSecret: clientSecret,
 };
 
 client.connect(connectOptions).catch((err) => {
