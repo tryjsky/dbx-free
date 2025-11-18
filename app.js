@@ -18,11 +18,12 @@ app.get('/', (req, res) => {
 // Serve mock time-series data
 app.get('/data', async (req, res) => {
   const now = Date.now();
-  await dbx.executeStatement('SELECT 1');
-  const data = Array.from({ length: 12 }, (_, i) => ({
-    date: new Date(now - i * 86400000).toISOString().slice(0, 10),
-    sales: Math.floor(Math.random() * 1000) + 100,
-  })).reverse();
+  const data = await dbx.executeStatement(`
+    SELECT left(cast(dateTime AS DATE), 10) AS date
+    , sum(totalPrice) AS sales
+    FROM samples.bakehouse.sales_transactions
+    GROUP BY cast(dateTime AS DATE)
+    ORDER BY date LIMIT 30`);
   res.json(data);
 });
 

@@ -43,6 +43,8 @@ export const executeStatement = async (statement = 'SELECT 1') => {
 
     await session.close();
     // await client.close();
+
+    return result;
   } catch (err) {
     throw new Error(`Failed to execute statement: ${err}`);
   }
